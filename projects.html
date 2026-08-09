@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6b4a" />
+  <title>Projects | Lane Turner</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body class="projects-page">
+
+  <button type="button" class="theme-toggle theme-toggle--floating" aria-label="Toggle dark mode"></button>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <img src="assets/profile.jpg" alt="" class="logo-photo" />
+        Lane Turner
+      </a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="section container page-header">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>Projects</h1>
+      <p class="subtitle">A selection of things I've built and shipped.</p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section container">
+      <div class="card-grid" id="project-grid">
+        <!-- Project cards are injected by js/main.js from data/projects.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <ul class="contact-links">
+        <li><a href="mailto:lane.turner1628@gmail.com">Email</a></li>
+        <li><a href="https://github.com/LaneT1628" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lane-turner-845b26191/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://open.spotify.com/user/homerunking2313" target="_blank" rel="noopener">Spotify</a></li>
+      </ul>    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-overlay" id="project-modal-overlay" hidden>
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <button type="button" class="modal-close" id="project-modal-close" aria-label="Close">&times;</button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/projects.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6b4a" />
+  <title>Lane Turner | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body class="home-page">
+
+  <button type="button" class="theme-toggle theme-toggle--floating" aria-label="Toggle dark mode"></button>
+
+  <main>
+    <!-- HERO / INTRO -->
+    <section id="home" class="hero container">
+      <div class="photo-frame" id="photo-frame">
+        <img id="photo-sharp" src="assets/profile.jpg" alt="Photo of Lane Turner" />
+      </div>
+      <h1>Hi, I'm <span class="accent">Lane!</span></h1>
+      <p class="role-cycle-wrap">
+        <span class="role-cycle" id="role-cycle-text"></span><span class="role-cursor" aria-hidden="true"></span>
+      </p>
+      <p class="subtitle">Software Engineer II at Alarm.com | M.S. Computer Science (ML), Georgia Tech</p>
+      <div class="hero-actions">
+        <a href="about.html" class="btn btn-primary">About</a>
+        <a href="projects.html" class="btn btn-primary">Projects</a>
+        <a href="resume.html" class="btn btn-primary">Full Resume and Experiences</a>
+      </div>
+      <div class="hero-actions hero-actions-secondary">
+        <a href="assets/resume.pdf" class="btn btn-secondary" download>Download Latest Resume</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <ul class="contact-links">
+        <li><a href="mailto:lane.turner1628@gmail.com">Email</a></li>
+        <li><a href="https://github.com/LaneT1628" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lane-turner-845b26191/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://open.spotify.com/user/homerunking2313" target="_blank" rel="noopener">Spotify</a></li>
+      </ul>    </div>
+  </footer>
+
+  <script src="data/roles.js"></script>
+  <script src="js/role-cycle.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6b4a" />
+  <title>About | Lane Turner</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body class="about-page">
+
+  <button type="button" class="theme-toggle theme-toggle--floating" aria-label="Toggle dark mode"></button>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <img src="assets/profile.jpg" alt="" class="logo-photo" />
+        Lane Turner
+      </a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="section container page-header">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>About Me</h1>
+      <p class="subtitle">More about me outside of work and school.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section container about-content">
+      <h2>Quick Blurb!</h2>
+      <p>
+        I'm a Software Engineer II at Alarm.com, where I build distributed backend
+        services spanning Kafka, Kubernetes, and Redis ranging from cloud-to-cloud data
+        synchronization to real-time device workflows processing millions of transactions.
+      </p>
+      <p>
+        I'm currently pursuing an M.S. in Computer Science specializing in Machine Learning at Georgia Tech,
+        building on a B.S. in Computer Engineering from the University of Virginia.
+      </p>
+      <p>
+        Outside of work, you can find me playing beach volleyball, collecting pins from around the world,
+        or defending Tobey Maguire's honor as the best Spider-Man!
+      </p>
+    </section>
+
+    <!-- BEACH VOLLEYBALL -->
+    <section class="section container">
+      <h2>Volleyball!</h2>
+      <p class="volleyball-bio">
+        I've been playing competitive volleyball for over a decade, including serving as
+        President of Men's Club Volleyball at UVA! These days you'll still find me on
+        the sand chasing down tournaments whenever I can.
+        <a href="https://volleyballlife.com/player/121311" target="_blank" rel="noopener">Check out my volleyball life profile!</a>
+      </p>
+
+      <div class="volleyball-gallery-wrap">
+        <p class="volleyball-counter" id="volleyball-counter"></p>
+        <div class="volleyball-album">
+          <button type="button" class="album-arrow" id="volleyball-prev" aria-label="Previous photo">&#8249;</button>
+          <div class="album-photo-frame">
+            <img id="volleyball-photo" src="" alt="" />
+          </div>
+          <button type="button" class="album-arrow" id="volleyball-next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <p class="volleyball-caption" id="volleyball-caption"></p>
+      </div>
+    </section>
+
+    <!-- TRAVEL GLOBE -->
+    <section class="section container">
+      <h2>Places!</h2>
+      <p class="subtitle">Drag to spin the globe, scroll or pinch to zoom, then click a pin to see more.</p>
+
+      <div class="globe-layout">
+        <div class="globe-wrap" id="globe-wrap">
+          <div class="globe-zoom-controls">
+            <button type="button" id="globe-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="globe-zoom-out" aria-label="Zoom out">&minus;</button>
+          </div>
+        </div>
+
+        <div class="location-detail" id="location-detail">
+          <p class="placeholder-text">Click a pin to learn more.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <ul class="contact-links">
+        <li><a href="mailto:lane.turner1628@gmail.com">Email</a></li>
+        <li><a href="https://github.com/LaneT1628" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lane-turner-845b26191/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://open.spotify.com/user/homerunking2313" target="_blank" rel="noopener">Spotify</a></li>
+      </ul>    </div>
+  </footer>
+
+  <script src="data/volleyball.js"></script>
+  <script src="js/volleyball.js"></script>
+  <script src="data/locations.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="js/globe.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

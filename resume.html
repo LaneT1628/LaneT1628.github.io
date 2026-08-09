@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6b4a" />
+  <title>Full Resume | Lane Turner</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body class="resume-page">
+
+  <button type="button" class="theme-toggle theme-toggle--floating" aria-label="Toggle dark mode"></button>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">
+        <img src="assets/profile.jpg" alt="" class="logo-photo" />
+        Lane Turner
+      </a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="section container page-header">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>Full Resume</h1>
+      <p class="subtitle">Education, certifications, work history, and skills.</p>
+      <a href="assets/resume.pdf" class="btn btn-secondary" download>Download Resume (PDF)</a>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section container">
+      <h2>Education</h2>
+      <div class="education-row">
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <strong>Georgia Institute of Technology</strong>
+            <span class="resume-dates">Expected May 2027</span>
+          </div>
+          <p>M.S. in Computer Science, specializing in Machine Learning — Cumulative GPA: 4.0</p>
+        </div>
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <strong>University of Virginia</strong>
+            <span class="resume-dates">Graduated May 2022</span>
+          </div>
+          <p>B.S. in Computer Engineering — Cumulative GPA: 3.692</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section container">
+      <h2>Experience</h2>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <strong>Software Engineer II</strong> — Alarm.com
+          <span class="resume-dates">April 2024 – Present</span>
+        </div>
+        <ul>
+          <li>Architected and delivered a Kafka consumer enabling cloud-to-cloud data synchronization between strategic partners, supporting the integration of 1M+ customer accounts within a distributed services ecosystem leveraging Redis, Kubernetes, and Helm.</li>
+          <li>Selected as the team's Artificial Intelligence liaison, completing advanced training on emerging AI tech.</li>
+          <li>Spearheaded a cross-team initiative to provide real-time installation updates, designing a worker service that bridged Kafka event streams with internal REST APIs handling 1K+ updates daily.</li>
+          <li>Served as DevOps lead for team-owned services, managing Kubernetes deployments, Helm releases, and production incident response while enhancing observability through Grafana dashboards and alerting.</li>
+          <li>Re-architected the device re-initialization workflow, eliminating legacy technical debt and migrating 1,000+ daily transactions to a modernized service while redesigning database schemas to use GUIDs.</li>
+          <li>Developed and launched a hardware transition feature enabling seamless system upgrades, achieving a 95%+ production success rate as measured through Wavefront.</li>
+          <li>Mentored and onboarded two software engineers to independent ownership of production services.</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <strong>Software Engineer I</strong> — Alarm.com
+          <span class="resume-dates">August 2022 – April 2024</span>
+        </div>
+        <ul>
+          <li>Ranked top 20% of department in delivery metrics with 100% on-time project delivery.</li>
+          <li>Mentored a junior engineer through device initialization rework to implement advanced retry logic.</li>
+          <li>Developed device initialization flow processing over 5M+ device additions with 95%+ success rate across distributed backend services using SQL Server queuing and Wavefront monitoring.</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-header">
+          <strong>Computer Engineering Intern</strong> — General Atomics (Electromagnetic Systems)
+          <span class="resume-dates">June 2021 – August 2021</span>
+        </div>
+        <ul>
+          <li>Coded in Java to develop a parser for translating between formatting languages.</li>
+          <li>Architected an embedded system using an Arduino and C code to interface with external sensors.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section container">
+      <h2>Certifications</h2>
+      <div class="education-row">
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <strong>AWS Certified Cloud Practitioner</strong>
+            <span class="resume-dates">April 2025</span>
+          </div>
+        </div>
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <strong>Certified Scrum Master</strong> — KnowledgeHut
+            <span class="resume-dates">October 2024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section container">
+      <h2>Skills</h2>
+      <p class="skills-category">Programming Languages</p>
+      <ul class="skills-list">
+        <li>C#</li>
+        <li>SQL</li>
+        <li>Python</li>
+        <li>Java</li>
+        <li>Embedded C</li>
+        <li>MATLAB</li>
+      </ul>
+      <p class="skills-category">Tools &amp; IDEs</p>
+      <ul class="skills-list">
+        <li>Jira</li>
+        <li>Bitbucket</li>
+        <li>Confluence</li>
+        <li>Docker</li>
+        <li>Kafka</li>
+        <li>Kubernetes</li>
+        <li>ArgoCD</li>
+        <li>Wavefront</li>
+        <li>Sentry</li>
+        <li>Rider</li>
+        <li>Visual Studio</li>
+        <li>Visual Studio Code</li>
+        <li>VirtualBox</li>
+        <li>GitHub</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <ul class="contact-links">
+        <li><a href="mailto:lane.turner1628@gmail.com">Email</a></li>
+        <li><a href="https://github.com/LaneT1628" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lane-turner-845b26191/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://open.spotify.com/user/homerunking2313" target="_blank" rel="noopener">Spotify</a></li>
+      </ul>    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
