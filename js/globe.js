@@ -33,21 +33,36 @@ function initGlobe() {
   const locations = window.locations;
   if (!wrap || !detailPanel || !locations) return;
 
+  // Warm the browser cache for every pin's photo up front so clicking a
+  // pin later swaps in an already-decoded image instead of visibly
+  // loading in (and shifting the crop into place as it decodes).
+  locations.forEach((loc) => {
+    if (loc.photo) new Image().src = loc.photo;
+  });
+
   let width = wrap.clientWidth;
   let height = wrap.clientHeight;
 
   const MIN_ZOOM = 1.5;
   const MAX_ZOOM = 4.2;
   let zoom = 2.95; // one zoom-out step (0.35) further out than the old 2.6 default
+  const DEFAULT_ZOOM = zoom;
+  const BASE_PIN_SCALE = 0.05;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
   camera.position.set(0, 0, zoom);
   camera.lookAt(0, 0, 0);
 
+  // Sprites hold a fixed world-space size, so without this they'd actually
+  // grow on screen while zooming in (perspective makes closer objects
+  // bigger). Scaling them down in step with zoom keeps pins from taking
+  // over the view up close.
   function setZoom(next) {
     zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, next));
     camera.position.z = zoom;
+    const pinScale = BASE_PIN_SCALE * (zoom / DEFAULT_ZOOM);
+    pinSprites.forEach((sprite) => sprite.scale.set(pinScale, pinScale, 1));
   }
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -93,7 +108,7 @@ function initGlobe() {
     const material = new THREE.SpriteMaterial({ map: pinTextureDefault, transparent: true });
     const sprite = new THREE.Sprite(material);
     sprite.position.copy(latLonToVector3(loc.lat, loc.lon, 1.03));
-    sprite.scale.set(0.09, 0.09, 1);
+    sprite.scale.set(BASE_PIN_SCALE, BASE_PIN_SCALE, 1);
     sprite.userData.index = i;
     earthGroup.add(sprite);
     return sprite;
@@ -108,14 +123,39 @@ function initGlobe() {
   const pointerNDC = new THREE.Vector2();
   let activeIndex = null;
 
+  // Built once and updated in place on every pin click, rather than
+  // torn down and rebuilt via innerHTML — keeps the panel's box size
+  // (and the browser's decoded copy of each photo, already warmed above)
+  // stable across clicks instead of flashing/reflowing on each swap.
+  const detailPhoto = document.createElement("img");
+  detailPhoto.className = "location-photo";
+  detailPhoto.decoding = "async";
+  detailPhoto.style.display = "none";
+
+  const detailPlaceholder = document.createElement("div");
+  detailPlaceholder.className = "location-photo location-photo-placeholder";
+  detailPlaceholder.setAttribute("aria-hidden", "true");
+  detailPlaceholder.textContent = "📍";
+  detailPlaceholder.style.display = "none";
+
+  const detailHeading = document.createElement("h3");
+  const detailText = document.createElement("p");
+
+  detailPanel.replaceChildren(detailPhoto, detailPlaceholder, detailHeading, detailText);
+
   function renderDetail(loc) {
-    const positionStyle = loc.photoPosition
-      ? ` style="object-position: ${loc.photoPosition}"`
-      : "";
-    const photoHtml = loc.photo
-      ? `<img src="${loc.photo}" alt="Photo from ${loc.name}" class="location-photo"${positionStyle} />`
-      : `<div class="location-photo location-photo-placeholder" aria-hidden="true">📍</div>`;
-    detailPanel.innerHTML = `${photoHtml}<h3>${loc.name}</h3><p>${loc.description}</p>`;
+    if (loc.photo) {
+      detailPhoto.src = loc.photo;
+      detailPhoto.alt = `Photo from ${loc.name}`;
+      detailPhoto.style.objectPosition = loc.photoPosition || "";
+      detailPhoto.style.display = "";
+      detailPlaceholder.style.display = "none";
+    } else {
+      detailPhoto.style.display = "none";
+      detailPlaceholder.style.display = "";
+    }
+    detailHeading.textContent = loc.name;
+    detailText.textContent = loc.description;
   }
 
   function setActive(index) {
