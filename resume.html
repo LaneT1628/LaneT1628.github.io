@@ -57,7 +57,8 @@
             <strong>University of Virginia</strong>
             <span class="resume-dates">Graduated May 2022</span>
           </div>
-          <p>B.S. in Computer Engineering — Cumulative GPA: 3.692</p>
+          <p>B.S. in Computer Engineering — Cumulative GPA: 3.69</p>
+          <p>President, Men's Club Volleyball (27 members)</p>
         </div>
       </div>
     </section>
@@ -68,29 +69,20 @@
 
       <div class="resume-entry">
         <div class="resume-entry-header">
-          <strong>Software Engineer II</strong> — Alarm.com
-          <span class="resume-dates">April 2024 – Present</span>
+          <strong>Senior Software Engineer</strong> (prev. Software Engineer II, I) — Alarm.com
+          <span class="resume-dates">August 2022 – Present</span>
         </div>
         <ul>
-          <li>Architected and delivered a Kafka consumer enabling cloud-to-cloud data synchronization between strategic partners, supporting the integration of 1M+ customer accounts within a distributed services ecosystem leveraging Redis, Kubernetes, and Helm.</li>
-          <li>Selected as the team's Artificial Intelligence liaison, completing advanced training on emerging AI tech.</li>
-          <li>Spearheaded a cross-team initiative to provide real-time installation updates, designing a worker service that bridged Kafka event streams with internal REST APIs handling 1K+ updates daily.</li>
-          <li>Served as DevOps lead for team-owned services, managing Kubernetes deployments, Helm releases, and production incident response while enhancing observability through Grafana dashboards and alerting.</li>
-          <li>Re-architected the device re-initialization workflow, eliminating legacy technical debt and migrating 1,000+ daily transactions to a modernized service while redesigning database schemas to use GUIDs.</li>
-          <li>Developed and launched a hardware transition feature enabling seamless system upgrades, achieving a 95%+ production success rate as measured through Wavefront.</li>
-          <li>Mentored and onboarded two software engineers to independent ownership of production services.</li>
-        </ul>
-      </div>
-
-      <div class="resume-entry">
-        <div class="resume-entry-header">
-          <strong>Software Engineer I</strong> — Alarm.com
-          <span class="resume-dates">August 2022 – April 2024</span>
-        </div>
-        <ul>
-          <li>Ranked top 20% of department in delivery metrics with 100% on-time project delivery.</li>
-          <li>Mentored a junior engineer through device initialization rework to implement advanced retry logic.</li>
-          <li>Developed device initialization flow processing over 5M+ device additions with 95%+ success rate across distributed backend services using SQL Server queuing and Wavefront monitoring.</li>
+          <li>Architected a Kafka-based service in a cloud-to-cloud data synchronization pipeline, actively integrating 1M+ customer accounts into Alarm.com's platform (Kubernetes, Helm, Redis).</li>
+          <li>Building gRPC schemas and APIs that bridge the legacy monolith with modern modular-monolith services, enabling incremental migration and real-time installation updates for a new device protocol.</li>
+          <li>Serving as DevOps liaison for team-owned cloud services, owning weekly Kubernetes deployments, Helm releases, and production incident response, plus a bi-weekly on-call rotation. Improved observability with Grafana dashboards and alerting.</li>
+          <li>Selected as the team's AI liaison and completed specialized training in agentic AI development. Applied agentic workflows to code generation and review, documentation, and debugging, including automating daily tasks like Jira ticket management.</li>
+          <li>Designed an event-driven worker service integrating with internal REST APIs to deliver 1K+ real-time installation updates daily for Z-Wave SmartStart so dealers can track installation progress.</li>
+          <li>Key contributor to the redesign of an account-based Z-Wave device backup feature, delivering in one year what took multiple years in its prior iteration and enabling upgrades without technician truck rolls at a 95%+ success rate.</li>
+          <li>Drove the release of Z-Wave Long Range support, owning bug fixing and technical documentation while coordinating with the product and quality teams to bring the feature to production.</li>
+          <li>Built a device initialization pipeline that processed 5M+ device additions at a 95%+ success rate, using SQL Server queuing and Kafka.</li>
+          <li>Extended Z-Wave device initialization with re-initialization workflows, migrating 1K+ daily transactions off legacy infrastructure and redesigning SQL Server schemas around GUIDs to prevent ID collisions.</li>
+          <li>Mentored and onboarded three junior engineers to independent ownership of production services across multiple areas of the codebase.</li>
         </ul>
       </div>
 
@@ -100,8 +92,7 @@
           <span class="resume-dates">June 2021 – August 2021</span>
         </div>
         <ul>
-          <li>Coded in Java to develop a parser for translating between formatting languages.</li>
-          <li>Architected an embedded system using an Arduino and C code to interface with external sensors.</li>
+          <li>Built an embedded sensor system in C on an Arduino and a separate Java-based hex translator.</li>
         </ul>
       </div>
     </section>
@@ -128,31 +119,45 @@
     <!-- SKILLS -->
     <section class="section container">
       <h2>Skills</h2>
-      <p class="skills-category">Programming Languages</p>
+      <p class="skills-category">Cloud &amp; Infrastructure</p>
       <ul class="skills-list">
-        <li>C#</li>
-        <li>SQL</li>
-        <li>Python</li>
-        <li>Java</li>
-        <li>Embedded C</li>
-        <li>MATLAB</li>
-      </ul>
-      <p class="skills-category">Tools &amp; IDEs</p>
-      <ul class="skills-list">
-        <li>Jira</li>
-        <li>Bitbucket</li>
-        <li>Confluence</li>
-        <li>Docker</li>
-        <li>Kafka</li>
         <li>Kubernetes</li>
+        <li>Helm</li>
+        <li>Docker</li>
         <li>ArgoCD</li>
+        <li>Kafka</li>
+        <li>Redis</li>
+      </ul>
+      <p class="skills-category">Observability &amp; APIs</p>
+      <ul class="skills-list">
+        <li>Grafana</li>
         <li>Wavefront</li>
         <li>Sentry</li>
-        <li>Rider</li>
+        <li>gRPC</li>
+        <li>REST</li>
+      </ul>
+      <p class="skills-category">Languages</p>
+      <ul class="skills-list">
+        <li>C#</li>
+        <li>Python</li>
+        <li>SQL</li>
+        <li>Java</li>
+      </ul>
+      <p class="skills-category">Tooling</p>
+      <ul class="skills-list">
+        <li>Git/GitHub</li>
+        <li>Bitbucket</li>
+        <li>Jira</li>
+        <li>Confluence</li>
         <li>Visual Studio</li>
-        <li>Visual Studio Code</li>
-        <li>VirtualBox</li>
-        <li>GitHub</li>
+        <li>VS Code</li>
+        <li>Rider</li>
+      </ul>
+      <p class="skills-category">AI</p>
+      <ul class="skills-list">
+        <li>Copilot</li>
+        <li>Claude</li>
+        <li>ChatGPT</li>
       </ul>
     </section>
   </main>
