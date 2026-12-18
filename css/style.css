@@ -656,39 +656,202 @@ body.projects-page .page-header {
   color: var(--text-muted);
 }
 
-/* Project Cards */
+/* Project Pin Board */
+:root {
+  --cork: #d6a676;
+  --cork-dot-dark: rgba(110, 66, 30, 0.22);
+  --cork-dot-light: rgba(255, 240, 220, 0.25);
+  --board-frame: #a86f45;
+  --note-1: #fffdf8;
+  --note-2: #fff3c4;
+  --note-3: #ffe5d9;
+  --note-muted: #5f574d;
+  --note-chip: rgba(43, 38, 32, 0.06);
+  --note-chip-border: rgba(43, 38, 32, 0.1);
+}
+
+:root[data-theme="dark"] {
+  --cork: #5e452e;
+  --cork-dot-dark: rgba(0, 0, 0, 0.28);
+  --cork-dot-light: rgba(255, 220, 180, 0.08);
+  --board-frame: #3b2919;
+  --note-1: #2f271f;
+  --note-2: #3a3221;
+  --note-3: #3d2b23;
+  --note-muted: #b8a993;
+  --note-chip: rgba(255, 255, 255, 0.06);
+  --note-chip-border: rgba(255, 255, 255, 0.1);
+}
+
+.pin-board {
+  background-color: var(--cork);
+  background-image:
+    radial-gradient(var(--cork-dot-dark) 1px, transparent 1.6px),
+    radial-gradient(var(--cork-dot-light) 1px, transparent 1.6px),
+    radial-gradient(var(--cork-dot-dark) 0.8px, transparent 1.2px);
+  background-size: 9px 9px, 13px 13px, 5px 5px;
+  background-position: 0 0, 4px 7px, 2px 3px;
+  border: 12px solid var(--board-frame);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.28),
+    0 14px 34px rgba(80, 45, 20, 0.22);
+  padding: 2.75rem 2rem 2.25rem;
+}
+
 .card-grid {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.25rem 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }
 
 .project-card {
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  --tilt: 0deg;
+  --note-bg: var(--note-1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--note-bg);
+  border-radius: 3px;
+  padding: 1.75rem 1.35rem 1.1rem;
+  transform: rotate(var(--tilt));
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    0 10px 16px -8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   cursor: pointer;
 }
 
+.project-card.note-2 { --note-bg: var(--note-2); }
+.project-card.note-3 { --note-bg: var(--note-3); }
+
 .project-card:hover,
 .project-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: 0 0 0 3px var(--accent-soft), 0 12px 28px rgba(255, 107, 74, 0.25);
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 20px 28px -10px rgba(0, 0, 0, 0.45);
   outline: none;
+}
+
+.project-card:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 20px 28px -10px rgba(0, 0, 0, 0.45);
 }
 
 .project-card h3 {
   margin-bottom: 0.5rem;
   color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .project-card p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  color: var(--note-muted);
+  font-size: 0.93rem;
+  margin-bottom: 0.9rem;
+}
+
+.project-card .project-tags {
+  margin-top: auto;
+  margin-bottom: 0.6rem;
+}
+
+.note-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.project-card:hover .note-hint,
+.project-card:focus-visible .note-hint {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .note-hint {
+    opacity: 0.85;
+  }
+}
+
+/* Pushpin */
+.pin {
+  --pin-color: var(--accent);
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0 18%, transparent 32%),
+    radial-gradient(circle at 50% 50%, var(--pin-color) 55%, color-mix(in srgb, var(--pin-color) 70%, #000) 100%);
+  box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.project-card:hover .pin {
+  animation: pin-wiggle 0.5s ease;
+}
+
+@keyframes pin-wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+}
+
+/* Unpin: pin pops off, note lifts */
+.project-card.unpinning {
+  transform: rotate(0deg) translateY(-10px) scale(1.05);
+  z-index: 2;
+}
+
+.project-card.unpinning .pin {
+  animation: pin-pop 0.28s ease-in forwards;
+}
+
+@keyframes pin-pop {
+  to {
+    transform: translate(18px, -46px) rotate(70deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* While its note is open, the board shows an empty spot with a pin hole */
+.project-card.unpinned {
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(var(--tilt));
+  pointer-events: none;
+}
+
+.project-card.unpinned > :not(.pin) {
+  visibility: hidden;
+}
+
+.project-card.unpinned .pin {
+  animation: none;
+  top: -1px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background: rgba(40, 22, 8, 0.6);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.project-card.repinning .pin {
+  animation: pin-drop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes pin-drop {
+  from {
+    transform: translateY(-28px) scale(1.3);
+    opacity: 0;
+  }
 }
 
 .project-tags {
@@ -700,11 +863,94 @@ body.projects-page .page-header {
 
 .project-tags span {
   font-size: 0.75rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--note-chip);
+  border: 1px solid var(--note-chip-border);
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
-  color: var(--text-muted);
+  color: var(--note-muted);
+}
+
+@media (max-width: 600px) {
+  .pin-board {
+    border-width: 8px;
+    padding: 2rem 1rem 1.5rem;
+  }
+}
+
+/* Unpinned note (detail view) */
+.modal-overlay.note-overlay {
+  background: rgba(43, 38, 32, 0);
+  backdrop-filter: blur(0);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.modal-overlay.note-overlay.visible {
+  background: rgba(43, 38, 32, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal.note-modal {
+  background: var(--note-bg, var(--note-1));
+  border-radius: 4px;
+  animation: none;
+  transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 30px 60px -10px rgba(0, 0, 0, 0.5);
+}
+
+.note-modal.note-2 { --note-bg: var(--note-2); }
+.note-modal.note-3 { --note-bg: var(--note-3); }
+
+.note-modal .modal-close {
+  background: var(--note-chip);
+}
+
+.note-pinhole {
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: rgba(40, 22, 8, 0.45);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.note-tagline {
+  color: var(--note-muted);
+  font-style: italic;
+  margin: -0.5rem 0 1.25rem;
+}
+
+.note-section {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.note-modal .modal-facts {
+  color: var(--note-muted);
+}
+
+.note-modal .modal-facts strong {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .modal.note-modal,
+  .modal-overlay.note-overlay {
+    transition: none;
+  }
+
+  .project-card:hover .pin,
+  .project-card.repinning .pin {
+    animation: none;
+  }
 }
 
 /* Project Detail Modal */

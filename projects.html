@@ -37,13 +37,15 @@
     <section class="section container page-header">
       <a href="index.html" class="back-link">← Back to Home</a>
       <h1>Projects</h1>
-      <p class="subtitle">A selection of things I've built and shipped.</p>
+      <p class="subtitle">A selection of things I've built and shipped. Click a note to unpin it.</p>
     </section>
 
     <!-- PROJECTS -->
     <section class="section container">
-      <div class="card-grid" id="project-grid">
-        <!-- Project cards are injected by js/main.js from data/projects.js -->
+      <div class="pin-board">
+        <div class="card-grid" id="project-grid">
+          <!-- Project notes are injected by js/main.js from data/projects.js -->
+        </div>
       </div>
     </section>
   </main>
@@ -59,8 +61,8 @@
   </footer>
 
   <!-- PROJECT DETAIL MODAL -->
-  <div class="modal-overlay" id="project-modal-overlay" hidden>
-    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+  <div class="modal-overlay note-overlay" id="project-modal-overlay" hidden>
+    <div class="modal note-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
       <button type="button" class="modal-close" id="project-modal-close" aria-label="Close">&times;</button>
       <div id="project-modal-body"></div>
     </div>
